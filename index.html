@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070a">
+  <meta name="description" content="A private, local audio mask that helps make nearby speech harder to capture clearly.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spy Block">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Spy Block — Private audio masking</title>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main class="app-shell" id="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Spy Block home">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>SPY BLOCK</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-button" id="installButton" type="button" aria-label="Install Spy Block" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/>
+          </svg>
+        </button>
+        <button class="icon-button" id="infoButton" type="button" aria-label="How Spy Block works">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v6M12 7.5h.01"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="eyebrow">PRIVATE BY DESIGN</div>
+      <h1 id="pageTitle">Mask the room.<br><span>Keep talking.</span></h1>
+      <p class="intro">Plays a locally stored garbled-speech track from your speaker. No microphone. No recording. No account.</p>
+    </section>
+
+    <section class="mask-card" aria-label="Audio masking control">
+      <div class="status-row" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusLabel">READY TO MASK</span>
+        <span class="status-time" id="statusTime" aria-label="Elapsed time">00:00</span>
+      </div>
+
+      <div class="spy-stage" aria-hidden="true">
+        <div class="signal-rings">
+          <span></span><span></span><span></span>
+        </div>
+        <svg class="spy-mark" viewBox="0 0 500 580">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M140 372 50 412q-32 16-16 56l36 80" stroke-width="18"/>
+            <path d="m360 372 90 40q32 16 16 56l-36 80" stroke-width="18"/>
+            <path d="m168 360-23 70 45 18-22 20 67 80" stroke-width="18"/>
+            <path d="m332 360 23 70-45 18 22 20-67 80" stroke-width="18"/>
+            <path d="m205 418 45 92 45-92" stroke-width="18"/>
+            <path d="M178 296q-10 52 24 84 48 48 96 0 34-32 24-84" stroke-width="18"/>
+            <path d="M162 130q12-86 44-88 30 8 44 36 14-28 44-36 32 2 44 88 10 62 18 112-53 18-106 18t-106-18Z" fill="currentColor" stroke="none"/>
+            <path d="m182 62 48 30q-32-10-60-16Z" fill="#12171c" stroke="none"/>
+            <path d="m318 62-48 30q32-10 60-16Z" fill="#12171c" stroke="none"/>
+            <path d="M92 242q158 40 316 0 30 10 0 32-158 36-316 0-30-22 0-32Z" fill="currentColor" stroke="none"/>
+            <path d="M174 302q28 46 58 12 18-20 36 0 30 34 58-12" stroke="#12171c" stroke-width="15"/>
+            <path d="h-25l17 125-42 15-42-15 17-125h-25" fill="currentColor" stroke="none" transform="translate(250 0)"/>
+          </g>
+        </svg>
+        <svg class="block-cross" viewBox="0 0 500 580">
+          <path class="cross-shadow" d="m115 125 270 340M385 125 115 465"/>
+          <path class="cross-light" d="m115 125 270 340M385 125 115 465"/>
+        </svg>
+      </div>
+
+      <button class="primary-control" id="toggleButton" type="button" aria-pressed="false">
+        <span class="button-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8.2 8.6a5.5 5.5 0 1 0 7.6 0M12 3v9"/></svg>
+        </span>
+        <span class="button-copy">
+          <strong id="toggleTitle">Block Spies</strong>
+          <small id="toggleSubtitle">Tap once, then lock your phone</small>
+        </span>
+      </button>
+
+      <div class="volume-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13-1a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+        <span>Uses your phone’s media volume</span>
+      </div>
+    </section>
+
+    <section class="support-card" aria-labelledby="supportTitle">
+      <div>
+        <span class="support-kicker">KEEP IT FREE</span>
+        <h2 id="supportTitle">Worth a coffee sip?</h2>
+        <p>One small contribution helps keep Spy Block free, private and ad-free.</p>
+      </div>
+      <button class="support-button" id="donateButton" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        <span id="donateButtonLabel">Donate €1</span>
+      </button>
+    </section>
+
+    <section class="trust-grid" aria-label="Privacy details">
+      <div><strong>100%</strong><span>on-device audio</span></div>
+      <div><strong>0</strong><span>permissions needed</span></div>
+      <div><strong>∞</strong><span>works offline</span></div>
+    </section>
+
+    <p class="fine-print">Spy Block provides local audio masking and cannot guarantee that microphones or speech-recognition systems are blocked.</p>
+  </main>
+
+  <audio id="maskAudio" preload="auto" loop playsinline>
+    <source src="./assets/spy-mask.wav" type="audio/wav">
+  </audio>
+
+  <dialog class="sheet" id="donationDialog" aria-labelledby="donationTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" type="button" data-close-dialog aria-label="Close">×</button>
+    <span class="sheet-icon" aria-hidden="true">♥</span>
+    <h2 id="donationTitle">Support Spy Block</h2>
+    <p>A one-time contribution. Choose the currency that works for you.</p>
+    <div class="currency-switch" role="group" aria-label="Donation currency">
+      <button type="button" data-currency="EUR" aria-pressed="true">€1 <span>EUR</span></button>
+      <button type="button" data-currency="USD" aria-pressed="false">$1 <span>USD</span></button>
+    </div>
+    <a class="checkout-button" id="checkoutButton" href="#" target="_blank" rel="noopener">
+      Continue to secure checkout
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+    <p class="payment-note" id="paymentNote">Secure checkout by Stripe. Apple Pay, Google Pay and cards are shown when available.</p>
+    <p class="legal-note">This is an optional support payment, not a tax-deductible charitable donation.</p>
+  </dialog>
+
+  <dialog class="sheet info-sheet" id="infoDialog" aria-labelledby="infoTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" type="button" data-close-dialog aria-label="Close">×</button>
+    <span class="sheet-icon info" aria-hidden="true">i</span>
+    <h2 id="infoTitle">How it works</h2>
+    <ol class="steps">
+      <li><span>1</span><div><strong>Turn up media volume</strong><p>Start at a comfortable level and adjust for the room.</p></div></li>
+      <li><span>2</span><div><strong>Tap Block Spies</strong><p>Your browser needs one tap before it can play audio.</p></div></li>
+      <li><span>3</span><div><strong>Leave it playing</strong><p>Switch apps or lock your phone. Use lock-screen media controls if your browser shows them.</p></div></li>
+    </ol>
+    <div class="install-callout" id="installCallout">
+      <strong>Add it to your Home Screen</strong>
+      <p>For the most app-like experience, install Spy Block from your browser menu.</p>
+      <button type="button" id="installFromDialog">Show me how</button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet install-sheet" id="installDialog" aria-labelledby="installTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" type="button" data-close-dialog aria-label="Close">×</button>
+    <span class="sheet-icon install" aria-hidden="true">↓</span>
+    <h2 id="installTitle">Install Spy Block</h2>
+    <div id="installInstructions"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "spy-block-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "generate-audio": "node scripts/generate-mask-audio.mjs",
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "generate-assets": "npm run generate-audio && npm run generate-icons"
+  }
+}
