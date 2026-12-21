@@ -1,14 +1,15 @@
-const CACHE_NAME = "spy-block-v4";
+const CACHE_NAME = "spy-block-v5";
 const APP_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=4",
-  "./app.js?v=4",
-  "./config.js?v=4",
+  "./styles.css?v=5",
+  "./app.js?v=5",
+  "./config.js?v=5",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
+  "./assets/spy-logo-v2.png?v=5",
   "./assets/spy-mask.wav",
 ];
 

@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
   <title>Spy Block — Private audio masking</title>
 </head>
 <body>
@@ -50,66 +50,90 @@
 
     <section class="mechanism-card" id="howItWorks" aria-labelledby="mechanismTitle">
       <div class="section-heading">
-        <span class="eyebrow">SPEAKER-TO-MIC MASKING</span>
-        <h2 id="mechanismTitle">Put competing sound near the microphone.</h2>
-        <p>Place your phone with its speaker pointing toward the microphone you want to mask. Spy Block’s changing speech-like sound overlaps with conversation before both reach the mic, making the captured speech less clean.</p>
+        <span class="eyebrow">WHAT CHANGES</span>
+        <h2 id="mechanismTitle">Two signals. One less-clear recording.</h2>
+        <p>Your conversation normally reaches a phone’s microphone as a clean signal. Turn on Spy Block and the phone’s speaker adds changing, speech-like sound. Both signals reach the microphone together, making the conversation harder to separate.</p>
       </div>
 
-      <div class="masking-diagram" aria-label="Diagram showing a phone speaker sending masking sound toward a nearby microphone while conversation sound approaches it">
-        <svg viewBox="0 0 440 250" role="img" aria-hidden="true">
-          <defs>
-            <linearGradient id="phoneBody" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#dce4ea"/>
-              <stop offset="1" stop-color="#68747f"/>
-            </linearGradient>
-            <filter id="waveGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
+      <div class="wave-steps">
+        <article class="wave-step">
+          <div class="step-heading">
+            <span class="step-number">1</span>
+            <div><strong>Without Spy Block</strong><small>Conversation reaches the microphone clearly</small></div>
+          </div>
+          <div class="step-visual">
+            <svg viewBox="0 0 420 170" role="img" aria-labelledby="plainSignalTitle">
+              <title id="plainSignalTitle">Two people speaking while conversation sound waves travel into a phone microphone</title>
+              <g class="people-pair" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="58" cy="68" r="18"/>
+                <circle cx="105" cy="61" r="18"/>
+                <path d="M28 140v-24c0-22 13-36 30-36s30 14 30 36v24M78 140v-27c0-22 11-34 27-34s29 13 29 36v25"/>
+                <path d="M72 68q7 6 14 0"/>
+              </g>
+              <g class="conversation-waves" fill="none" stroke-linecap="round">
+                <path d="M143 74q17-16 34 0t34 0t34 0t34 0"/>
+                <path d="M143 99q17-16 34 0t34 0t34 0t34 0"/>
+                <path d="M143 124q17-16 34 0t34 0t34 0t34 0"/>
+              </g>
+              <g class="phone-device">
+                <rect x="305" y="18" width="80" height="136" rx="20"/>
+                <rect x="312" y="25" width="66" height="119" rx="15" class="phone-screen"/>
+                <path d="M336 34h18" class="phone-slot"/>
+                <circle cx="326" cy="148" r="4" class="phone-mic"/>
+                <path d="M347 148h23" class="phone-speaker"/>
+              </g>
+              <path class="signal-arrow" d="m286 96 10 0m-5-5 5 5-5 5"/>
+            </svg>
+            <div class="visual-key"><span>CONVERSATION</span><span>PHONE MICROPHONE</span></div>
+          </div>
+        </article>
 
-          <g class="diagram-phone">
-            <rect x="22" y="58" width="105" height="155" rx="25" fill="url(#phoneBody)"/>
-            <rect x="30" y="67" width="89" height="137" rx="19" fill="#11181e"/>
-            <circle cx="74" cy="180" r="13" fill="#f13545" opacity=".8"/>
-            <path d="M68 180h12M74 174v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-            <path d="M58 84h32" stroke="#74818d" stroke-width="5" stroke-linecap="round"/>
-          </g>
-
-          <g class="mask-waves" fill="none" stroke="#f13545" stroke-linecap="round" filter="url(#waveGlow)">
-            <path d="M126 104q28-25 56 0t56 0"/>
-            <path d="M126 134q28-25 56 0t56 0"/>
-            <path d="M126 164q28-25 56 0t56 0"/>
-          </g>
-
-          <g class="conversation-source">
-            <circle cx="292" cy="29" r="14" fill="#b9c3cc"/>
-            <path d="M270 65q22-35 44 0" fill="none" stroke="#b9c3cc" stroke-width="12" stroke-linecap="round"/>
-            <text x="292" y="11" fill="#8d99a6" font-size="10" text-anchor="middle">CONVERSATION</text>
-          </g>
-
-          <g class="speech-waves" fill="none" stroke="#aeb9c4" stroke-linecap="round">
-            <path d="M290 70q-18 17 0 34t0 34"/>
-            <path d="M316 70q-18 17 0 34t0 34"/>
-          </g>
-
-          <g class="diagram-mic">
-            <rect x="322" y="86" width="58" height="92" rx="29" fill="#ccd5dc"/>
-            <path d="M335 106h32M335 122h32M335 138h32" stroke="#606d78" stroke-width="4" stroke-linecap="round"/>
-            <path d="M308 135v13a43 43 0 0 0 86 0v-13M351 191v28M328 219h46" fill="none" stroke="#cbd4db" stroke-width="8" stroke-linecap="round"/>
-          </g>
-
-          <g class="interference-burst" fill="none" stroke="#ff7180" stroke-linecap="round">
-            <path d="m259 103 10 12 13-9 8 15 16-5 4 17"/>
-            <path d="m250 139 14-7 9 15 15-9 12 14 14-8"/>
-            <path d="m252 171 16-10 11 15 16-9 14 11"/>
-          </g>
-        </svg>
-        <div class="diagram-labels" aria-hidden="true">
-          <span>PHONE SPEAKER</span>
-          <span>COMPETING WAVES</span>
-          <span>MICROPHONE</span>
-        </div>
+        <article class="wave-step is-protected">
+          <div class="step-heading">
+            <span class="step-number">2</span>
+            <div><strong>With Spy Block on</strong><small>The speaker adds a second, speech-like signal</small></div>
+          </div>
+          <div class="step-visual">
+            <svg viewBox="0 0 420 184" role="img" aria-labelledby="maskedSignalTitle">
+              <title id="maskedSignalTitle">Conversation waves and masking waves from the phone speaker overlap before reaching the phone microphone</title>
+              <defs>
+                <filter id="collisionGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g class="people-pair" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="58" cy="76" r="18"/>
+                <circle cx="105" cy="69" r="18"/>
+                <path d="M28 148v-24c0-22 13-36 30-36s30 14 30 36v24M78 148v-27c0-22 11-34 27-34s29 13 29 36v25"/>
+                <path d="M72 76q7 6 14 0"/>
+              </g>
+              <g class="conversation-waves" fill="none" stroke-linecap="round">
+                <path d="M143 82q17-16 34 0t34 0t34 0"/>
+                <path d="M143 107q17-16 34 0t34 0t34 0"/>
+                <path d="M143 132q17-16 34 0t34 0t34 0"/>
+              </g>
+              <g class="phone-device">
+                <rect x="305" y="18" width="80" height="144" rx="20"/>
+                <rect x="312" y="25" width="66" height="127" rx="15" class="phone-screen is-on"/>
+                <path d="M336 34h18" class="phone-slot"/>
+                <circle cx="326" cy="156" r="4" class="phone-mic"/>
+                <path d="M347 156h23" class="phone-speaker is-on"/>
+                <circle cx="345" cy="89" r="23" class="app-pulse"/>
+                <path d="M340 78v22m-8-15v8m16-12v16m8-11v6" class="app-waveform"/>
+              </g>
+              <g class="masking-waves" fill="none" stroke-linecap="round" filter="url(#collisionGlow)">
+                <path d="M366 151q-14-17-28 0t-28 0t-28 0t-28 0"/>
+                <path d="M371 168q-18-15-36 0t-36 0t-36 0"/>
+              </g>
+              <g class="collision-mark" filter="url(#collisionGlow)">
+                <path d="m269 103-8 12 13 7-10 12 13 7"/>
+                <circle cx="266" cy="123" r="24"/>
+              </g>
+            </svg>
+            <div class="visual-key"><span>CONVERSATION</span><span class="mask-key">MASKING SOUND</span><span>MIC + SPEAKER</span></div>
+          </div>
+        </article>
       </div>
 
-      <p class="mechanism-note"><strong>Important:</strong> this is audio masking, not perfect noise cancellation. Results depend on distance, speaker volume, microphone placement and the listening system.</p>
+      <p class="mechanism-note"><strong>Speaker, not microphone:</strong> Spy Block never uses your microphone. The masking sound comes from your phone’s speaker, then overlaps with nearby conversation at any listening microphone.</p>
     </section>
 
     <section class="mask-card" id="maskControl" aria-label="Audio masking control">
@@ -123,22 +147,7 @@
         <div class="signal-rings">
           <span></span><span></span><span></span>
         </div>
-        <svg class="spy-mark" viewBox="0 0 500 580">
-          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M140 372 50 412q-32 16-16 56l36 80" stroke-width="18"/>
-            <path d="m360 372 90 40q32 16 16 56l-36 80" stroke-width="18"/>
-            <path d="m168 360-23 70 45 18-22 20 67 80" stroke-width="18"/>
-            <path d="m332 360 23 70-45 18 22 20-67 80" stroke-width="18"/>
-            <path d="m205 418 45 92 45-92" stroke-width="18"/>
-            <path d="M178 296q-10 52 24 84 48 48 96 0 34-32 24-84" stroke-width="18"/>
-            <path d="M162 130q12-86 44-88 30 8 44 36 14-28 44-36 32 2 44 88 10 62 18 112-53 18-106 18t-106-18Z" fill="currentColor" stroke="none"/>
-            <path d="m182 62 48 30q-32-10-60-16Z" fill="#12171c" stroke="none"/>
-            <path d="m318 62-48 30q32-10 60-16Z" fill="#12171c" stroke="none"/>
-            <path d="M92 242q158 40 316 0 30 10 0 32-158 36-316 0-30-22 0-32Z" fill="currentColor" stroke="none"/>
-            <path d="M174 302q28 46 58 12 18-20 36 0 30 34 58-12" stroke="#12171c" stroke-width="15"/>
-            <path d="h-25l17 125-42 15-42-15 17-125h-25" fill="currentColor" stroke="none" transform="translate(250 0)"/>
-          </g>
-        </svg>
+        <img class="spy-logo" src="./assets/spy-logo-v2.png?v=5" alt="">
         <svg class="block-cross" viewBox="0 0 500 580">
           <path class="cross-shadow" d="m115 125 270 340M385 125 115 465"/>
           <path class="cross-light" d="m115 125 270 340M385 125 115 465"/>
@@ -225,7 +234,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./config.js?v=4"></script>
-  <script src="./app.js?v=4" defer></script>
+  <script src="./config.js?v=5"></script>
+  <script src="./app.js?v=5" defer></script>
 </body>
 </html>
