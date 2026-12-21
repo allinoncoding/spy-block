@@ -166,31 +166,41 @@ function showToast(message) {
 
 function platformInstructions() {
   const ua = navigator.userAgent;
-  if (/iPad|iPhone|iPod/.test(ua)) {
-    return `<div class="install-copy">
-      <p><strong>1.</strong> Open Spy Block in Safari.</p>
-      <p><strong>2.</strong> Tap the Share button in Safari’s toolbar.</p>
-      <p><strong>3.</strong> Choose <strong>Add to Home Screen</strong>, then tap Add.</p>
-    </div>`;
-  }
-
+  const isApple = /iPad|iPhone|iPod/.test(ua);
+  const isAndroid = /Android/.test(ua);
   return `<div class="install-copy">
-    <p><strong>1.</strong> Open your browser menu (usually ⋮).</p>
-    <p><strong>2.</strong> Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
-    <p><strong>3.</strong> Confirm, then launch Spy Block from its new icon.</p>
+    ${deferredInstallPrompt ? '<button class="native-install-button" id="nativeInstallAction" type="button">Install on this device</button>' : ''}
+    <section class="install-platform ${isAndroid ? 'is-current' : ''}">
+      <h3>Android — Chrome</h3>
+      <ol>
+        <li>Open Spy Block in <strong>Chrome</strong>.</li>
+        <li>Tap the <strong>⋮ menu</strong> in the top-right corner.</li>
+        <li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>, then confirm.</li>
+      </ol>
+    </section>
+    <section class="install-platform ${isApple ? 'is-current' : ''}">
+      <h3>iPhone or iPad — Safari</h3>
+      <ol>
+        <li>Open Spy Block in <strong>Safari</strong>.</li>
+        <li>Tap the <strong>Share</strong> button in Safari’s toolbar.</li>
+        <li>Choose <strong>Add to Home Screen</strong>, then tap Add.</li>
+      </ol>
+    </section>
   </div>`;
 }
 
-async function promptInstall() {
+async function runNativeInstall() {
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
     installButton.hidden = true;
-    return;
   }
+}
 
+function promptInstall() {
   installInstructions.innerHTML = platformInstructions();
+  document.querySelector("#nativeInstallAction")?.addEventListener("click", runNativeInstall);
   openDialog(installDialog);
 }
 

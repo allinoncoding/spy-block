@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <title>Spy Block — Private audio masking</title>
 </head>
 <body>
@@ -21,7 +21,6 @@
   <main class="app-shell" id="app">
     <header class="topbar">
       <a class="brand" href="./" aria-label="Spy Block home">
-        <span class="brand-mark" aria-hidden="true">SB</span>
         <span>SPY BLOCK</span>
       </a>
       <div class="topbar-actions">
@@ -40,12 +39,80 @@
     </header>
 
     <section class="hero" aria-labelledby="pageTitle">
-      <div class="eyebrow">PRIVATE BY DESIGN</div>
-      <h1 id="pageTitle">Mask the room.<br><span>Keep talking.</span></h1>
-      <p class="intro">Plays a locally stored garbled-speech track from your speaker. No microphone. No recording. No account.</p>
+      <div class="eyebrow">YOUR CONVERSATIONS ARE YOURS</div>
+      <h1 id="pageTitle">Make casual listening <span>harder.</span></h1>
+      <p class="intro">Tired of ads that seem to know what you just discussed? Concerned about apps, smart devices, governments or surveillance systems listening nearby? Spy Block plays a speech-like audio mask designed to make microphone recordings harder to understand—without using your microphone or recording you.</p>
+      <a class="how-tab" href="#howItWorks">
+        <span>See how it works</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg>
+      </a>
     </section>
 
-    <section class="mask-card" aria-label="Audio masking control">
+    <section class="mechanism-card" id="howItWorks" aria-labelledby="mechanismTitle">
+      <div class="section-heading">
+        <span class="eyebrow">SPEAKER-TO-MIC MASKING</span>
+        <h2 id="mechanismTitle">Put competing sound near the microphone.</h2>
+        <p>Place your phone with its speaker pointing toward the microphone you want to mask. Spy Block’s changing speech-like sound overlaps with conversation before both reach the mic, making the captured speech less clean.</p>
+      </div>
+
+      <div class="masking-diagram" aria-label="Diagram showing a phone speaker sending masking sound toward a nearby microphone while conversation sound approaches it">
+        <svg viewBox="0 0 440 250" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="phoneBody" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#dce4ea"/>
+              <stop offset="1" stop-color="#68747f"/>
+            </linearGradient>
+            <filter id="waveGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+
+          <g class="diagram-phone">
+            <rect x="22" y="58" width="105" height="155" rx="25" fill="url(#phoneBody)"/>
+            <rect x="30" y="67" width="89" height="137" rx="19" fill="#11181e"/>
+            <circle cx="74" cy="180" r="13" fill="#f13545" opacity=".8"/>
+            <path d="M68 180h12M74 174v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58 84h32" stroke="#74818d" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <g class="mask-waves" fill="none" stroke="#f13545" stroke-linecap="round" filter="url(#waveGlow)">
+            <path d="M126 104q28-25 56 0t56 0"/>
+            <path d="M126 134q28-25 56 0t56 0"/>
+            <path d="M126 164q28-25 56 0t56 0"/>
+          </g>
+
+          <g class="conversation-source">
+            <circle cx="292" cy="29" r="14" fill="#b9c3cc"/>
+            <path d="M270 65q22-35 44 0" fill="none" stroke="#b9c3cc" stroke-width="12" stroke-linecap="round"/>
+            <text x="292" y="11" fill="#8d99a6" font-size="10" text-anchor="middle">CONVERSATION</text>
+          </g>
+
+          <g class="speech-waves" fill="none" stroke="#aeb9c4" stroke-linecap="round">
+            <path d="M290 70q-18 17 0 34t0 34"/>
+            <path d="M316 70q-18 17 0 34t0 34"/>
+          </g>
+
+          <g class="diagram-mic">
+            <rect x="322" y="86" width="58" height="92" rx="29" fill="#ccd5dc"/>
+            <path d="M335 106h32M335 122h32M335 138h32" stroke="#606d78" stroke-width="4" stroke-linecap="round"/>
+            <path d="M308 135v13a43 43 0 0 0 86 0v-13M351 191v28M328 219h46" fill="none" stroke="#cbd4db" stroke-width="8" stroke-linecap="round"/>
+          </g>
+
+          <g class="interference-burst" fill="none" stroke="#ff7180" stroke-linecap="round">
+            <path d="m259 103 10 12 13-9 8 15 16-5 4 17"/>
+            <path d="m250 139 14-7 9 15 15-9 12 14 14-8"/>
+            <path d="m252 171 16-10 11 15 16-9 14 11"/>
+          </g>
+        </svg>
+        <div class="diagram-labels" aria-hidden="true">
+          <span>PHONE SPEAKER</span>
+          <span>COMPETING WAVES</span>
+          <span>MICROPHONE</span>
+        </div>
+      </div>
+
+      <p class="mechanism-note"><strong>Important:</strong> this is audio masking, not perfect noise cancellation. Results depend on distance, speaker volume, microphone placement and the listening system.</p>
+    </section>
+
+    <section class="mask-card" id="maskControl" aria-label="Audio masking control">
       <div class="status-row" role="status" aria-live="polite">
         <span class="status-dot" aria-hidden="true"></span>
         <span id="statusLabel">READY TO MASK</span>
@@ -106,12 +173,6 @@
       </button>
     </section>
 
-    <section class="trust-grid" aria-label="Privacy details">
-      <div><strong>100%</strong><span>on-device audio</span></div>
-      <div><strong>0</strong><span>permissions needed</span></div>
-      <div><strong>∞</strong><span>works offline</span></div>
-    </section>
-
     <p class="fine-print">Spy Block provides local audio masking and cannot guarantee that microphones or speech-recognition systems are blocked.</p>
   </main>
 
@@ -164,7 +225,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./config.js"></script>
-  <script src="./app.js" defer></script>
+  <script src="./config.js?v=4"></script>
+  <script src="./app.js?v=4" defer></script>
 </body>
 </html>
