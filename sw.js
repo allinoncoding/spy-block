@@ -1,16 +1,16 @@
-const CACHE_NAME = "spy-block-v6";
+const CACHE_NAME = "spy-block-v8";
 const APP_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=6",
-  "./app.js?v=6",
-  "./config.js?v=6",
+  "./styles.css?v=8",
+  "./app.js?v=8",
+  "./config.js?v=8",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/spy-logo-v3.png?v=6",
-  "./assets/spy-mask.wav",
+  "./assets/spy-mask.wav?v=8",
 ];
 
 self.addEventListener("install", (event) => {

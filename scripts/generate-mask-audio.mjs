@@ -5,7 +5,9 @@ import { fileURLToPath } from "node:url";
 const sampleRate = 16_000;
 const durationSeconds = 3 * 60;
 const sampleCount = sampleRate * durationSeconds;
-const amplitude = 0.075;
+// Keep the source itself quiet so browsers that ignore HTMLMediaElement.volume
+// (notably mobile Safari) still play the same fixed low-output track.
+const amplitude = 0.02;
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const outputFile = resolve(scriptDir, "../assets/spy-mask.wav");
 

@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=8">
   <title>Spy Block — Private audio masking</title>
 </head>
 <body>
@@ -39,8 +39,7 @@
     </header>
 
     <section class="hero" aria-labelledby="pageTitle">
-      <div class="eyebrow">YOUR CONVERSATIONS ARE YOURS</div>
-      <h1 id="pageTitle">Make casual listening <span>harder.</span></h1>
+      <h1 id="pageTitle">Your conversations are yours.</h1>
       <p class="intro">Tired of ads that seem to know what you just discussed? Concerned about apps, smart devices, governments or surveillance systems listening nearby? Spy Block plays a speech-like audio mask designed to make microphone recordings harder to understand—without using your microphone or recording you.</p>
       <a class="how-tab" href="#howItWorks">
         <span>See how it works</span>
@@ -166,7 +165,7 @@
 
       <div class="volume-note">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13-1a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
-        <span>Uses your phone’s media volume</span>
+        <span>Fixed low-output track</span>
       </div>
     </section>
 
@@ -186,7 +185,7 @@
   </main>
 
   <audio id="maskAudio" preload="auto" loop playsinline>
-    <source src="./assets/spy-mask.wav" type="audio/wav">
+    <source src="./assets/spy-mask.wav?v=8" type="audio/wav">
   </audio>
 
   <dialog class="sheet" id="donationDialog" aria-labelledby="donationTitle">
@@ -213,7 +212,7 @@
     <span class="sheet-icon info" aria-hidden="true">i</span>
     <h2 id="infoTitle">How it works</h2>
     <ol class="steps">
-      <li><span>1</span><div><strong>Turn up media volume</strong><p>Start at a comfortable level and adjust for the room.</p></div></li>
+      <li><span>1</span><div><strong>Use the lowest media-volume setting</strong><p>The masking track itself is permanently quiet. Your phone’s hardware buttons still control overall media volume.</p></div></li>
       <li><span>2</span><div><strong>Tap Block Spies</strong><p>Your browser needs one tap before it can play audio.</p></div></li>
       <li><span>3</span><div><strong>Leave it playing</strong><p>Switch apps or lock your phone. Use lock-screen media controls if your browser shows them.</p></div></li>
     </ol>
@@ -234,7 +233,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./config.js?v=6"></script>
-  <script src="./app.js?v=6" defer></script>
+  <script src="./config.js?v=8"></script>
+  <script src="./app.js?v=8" defer></script>
 </body>
 </html>
