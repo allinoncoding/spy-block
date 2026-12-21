@@ -1,16 +1,16 @@
-const CACHE_NAME = "spy-block-v8";
+const CACHE_NAME = "spy-block-v9";
 const APP_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=8",
-  "./app.js?v=8",
-  "./config.js?v=8",
+  "./styles.css?v=9",
+  "./app.js?v=9",
+  "./config.js?v=9",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/spy-logo-v3.png?v=6",
-  "./assets/spy-mask.wav?v=8",
+  "./assets/spy-mask.wav?v=9",
 ];
 
 self.addEventListener("install", (event) => {
@@ -69,7 +69,10 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (event.request.destination === "audio") {
-    event.respondWith(audioRangeResponse(event.request));
+    // Let the origin/CDN handle byte ranges while online. Android media
+    // stacks are more reliable with native HTTP range responses. The cached
+    // range implementation remains available when the network is unavailable.
+    event.respondWith(fetch(event.request).catch(() => audioRangeResponse(event.request)));
     return;
   }
 

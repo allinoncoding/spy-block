@@ -29,6 +29,7 @@ let deferredInstallPrompt = null;
 let timerId = null;
 let startedAt = 0;
 let toastTimer = null;
+let lastTouchToggleAt = 0;
 
 function detectCurrency() {
   try {
@@ -84,12 +85,32 @@ function setUiActive(active) {
 async function startMask() {
   try {
     audio.currentTime = audio.ended ? 0 : audio.currentTime;
-    await audio.play();
+    const playResult = audio.play();
+    if (playResult !== undefined) await playResult;
     setUiActive(true);
   } catch (error) {
-    console.error("Unable to start audio", error);
+    const mediaErrorCode = audio.error?.code || 0;
+    console.error("Unable to start audio", {
+      name: error?.name,
+      message: error?.message,
+      mediaErrorCode,
+      networkState: audio.networkState,
+      readyState: audio.readyState,
+    });
     setUiActive(false);
-    showToast("Your browser blocked playback. Tap Block Spies again and make sure media volume is on.");
+
+    if (error?.name === "NotAllowedError") {
+      showToast("Android needs a direct tap to start audio. Tap Block Spies once more, or open this page in Chrome.");
+      return;
+    }
+
+    if (error?.name === "NotSupportedError" || mediaErrorCode === 4) {
+      showToast("This browser cannot play the masking track. Open Spy Block in the latest Chrome browser.");
+      return;
+    }
+
+    audio.load();
+    showToast("The audio track did not finish loading. Check your connection, then tap Block Spies again.");
   }
 }
 
@@ -101,6 +122,20 @@ function stopMask() {
 function toggleMask() {
   if (audio.paused) startMask();
   else stopMask();
+}
+
+function handleTouchToggle(event) {
+  if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+  event.preventDefault();
+  lastTouchToggleAt = performance.now();
+  toggleMask();
+}
+
+function handleClickToggle() {
+  // Touch browsers dispatch a click after pointerup. Ignore that synthetic
+  // follow-up so the same tap cannot immediately pause the audio again.
+  if (performance.now() - lastTouchToggleAt < 800) return;
+  toggleMask();
 }
 
 function configureMediaSession() {
@@ -204,7 +239,8 @@ function promptInstall() {
   openDialog(installDialog);
 }
 
-toggleButton.addEventListener("click", toggleMask);
+toggleButton.addEventListener("pointerup", handleTouchToggle);
+toggleButton.addEventListener("click", handleClickToggle);
 audio.addEventListener("play", () => setUiActive(true));
 audio.addEventListener("pause", () => setUiActive(false));
 audio.addEventListener("error", () => {
